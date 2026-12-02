@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSection from '../components/home/HeroSection';
 import StorySection from '../components/home/StorySection';
 import FeaturedProducts from '../components/home/FeaturedProducts';
+import GallerySection from '../components/home/GallerySection';
 import CTASection from '../components/home/CTASection';
 import FiligreeDivider from '../components/ui/FiligreeDivider';
 import ScrollReveal from '../components/ui/ScrollReveal';
@@ -22,6 +23,10 @@ export default function HomePage() {
       </ScrollReveal>
 
       <FiligreeDivider variant="glyph" spacing="py-8 sm:py-12" />
+
+      <GallerySection />
+
+      <FiligreeDivider variant="morphia" spacing="py-8 sm:py-12" />
 
       <ScrollReveal direction="up" delay={80}>
         <CTASection />

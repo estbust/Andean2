@@ -137,6 +137,142 @@
     "subtitle": "Hand-sculpted creations in 950 silver and select stones crafted by master artisans.",
     "view_all": "VIEW FULL CATALOG"
   },
+  "gallery": {
+    "overline": "EDITORIAL LOOKBOOK",
+    "title": "Jewelry in Motion",
+    "subtitle": "Visual stories of fine silver and Andean filigree crafted to accompany both ceremonial moments and everyday light.",
+    "filter_label": "Filter photographs by series",
+    "filters": {
+      "all": "All",
+      "filigree": "Roots & Filigree",
+      "urban": "Everyday Style"
+    },
+    "series": {
+      "filigree": "Roots & Filigree",
+      "urban": "Everyday Style"
+    },
+    "showing_prefix": "Showing",
+    "showing_of": "of",
+    "showing_suffix": "photographs",
+    "view_more": "View more photographs",
+    "view_less": "Show fewer",
+    "open_photo": "Enlarge photograph",
+    "lightbox": {
+      "dialog_label": "Editorial gallery viewer",
+      "close": "Close viewer",
+      "prev": "Previous photograph",
+      "next": "Next photograph",
+      "explore_catalog": "Explore in catalog",
+      "explore_piece": "View piece details"
+    },
+    "items": {
+      "filigrana-retrato-conjunto": {
+        "title": "Signature Filigree Suite",
+        "description": "Openwork silver filigree necklace and chandelier earrings captured in a warm, ceremonial-inspired portrait.",
+        "alt": "Editorial portrait wearing Andean Morphia silver filigree necklace and drop earrings suite"
+      },
+      "urbano-arbol-vida-anillo-corona": {
+        "title": "Tree of Life & Crown Ring",
+        "description": "The fine silver Tree of Life medallion pairs with the Crown Ring in a restrained, contemporary urban styling.",
+        "alt": "Editorial close-up of silver Tree of Life pendant and Crown Ring over dark knitwear"
+      },
+      "raices-manos-cielo": {
+        "title": "Andean Pulse Beneath the Sky",
+        "description": "Traditional woven textile, crisp highland light, and delicate silver accents following the natural motion of the hand.",
+        "alt": "Hand wearing artisanal silver bracelet and ring beside an Andean woven textile against blue sky"
+      },
+      "urbano-cafe-anillos": {
+        "title": "Coffee & Silver Ritual",
+        "description": "Spiral ring, dark stone signet, and link bracelet paired with signature Morphia sky blue during a quiet daily pause.",
+        "alt": "Hands holding a ceramic coffee cup in a pastel sky blue cardigan wearing silver spiral ring, signet, and bracelet"
+      },
+      "filigrana-peineta-espalda": {
+        "title": "Imperial Filigree Hair Comb",
+        "description": "Sculpted updo crowned with a handcrafted silver filigree peineta comb, openwork earrings, and textured cuff bracelet.",
+        "alt": "Back view of silver filigree hair comb in an updo paired with bracelet and drop earrings"
+      },
+      "urbano-dije-corazon-celeste": {
+        "title": "Openwork Heart in Sky Blue",
+        "description": "Fine silver heart pendant with organic filigree lines illuminated against soft Morphia blue knitwear.",
+        "alt": "Handcrafted openwork silver heart pendant on fine chain over pastel sky blue knit"
+      },
+      "raices-cadena-camisa-negra": {
+        "title": "Origins Chain & Signets",
+        "description": "Timeless silver essentials: classic link chain and sculpted signet rings framed in warm golden contrast.",
+        "alt": "Editorial portrait in black collared shirt wearing classic silver chain, signet rings, and bracelet"
+      },
+      "urbano-pulsera-tulipan": {
+        "title": "Tulip Medallion Bracelet",
+        "description": "Three delicate botanical medallions suspended along a fine silver chain that moves gracefully with the wrist.",
+        "alt": "Wrist in pastel blue sleeve wearing fine silver bracelet with three floral medallions"
+      },
+      "filigrana-arete-largo": {
+        "title": "Cascading Filigree",
+        "description": "Hand-woven silver threads forming an airy, luminous silhouette beside the profile.",
+        "alt": "Side profile close-up featuring handcrafted silver filigree chandelier drop earring"
+      },
+      "urbano-aretes-mariposa": {
+        "title": "Morphia Stud & Bell Drop",
+        "description": "A petite Morphia butterfly stud paired with a clean-lined sculpted silver drop earring.",
+        "alt": "Ear detail showcasing butterfly stud and sculpted silver drop earring"
+      },
+      "raices-mano-manta-andina": {
+        "title": "Highland Textures",
+        "description": "Braided silver ring and classic bracelet resting upon the earthen and carmine stripes of a loom-woven Andean blanket.",
+        "alt": "Hand wearing braided silver ring and bracelet resting on woven Andean textile"
+      },
+      "raices-anillo-sello": {
+        "title": "Sunlit Engraved Signet",
+        "description": "Textured silver signet ring catching the warm golden-hour light.",
+        "alt": "Sunlit close-up of hands wearing square engraved silver signet ring"
+      },
+      "urbano-anillo-espiral": {
+        "title": "Infinite Spiral Ring",
+        "description": "Enveloping 950 silver geometry bringing sculptural character to everyday moments.",
+        "alt": "Hand holding ceramic mug wearing double-spiral silver ring"
+      },
+      "filigrana-peineta-perfil": {
+        "title": "Cuzco Goldsmith Profile",
+        "description": "Harmonious dialogue between the openwork silver comb and cascading filigree earrings against natural woven fibers.",
+        "alt": "Editorial profile wearing silver filigree hair comb and long earrings against woven fiber backdrop"
+      },
+      "urbano-pulsera-eslabones": {
+        "title": "Links in Contrast",
+        "description": "Organic silver link bracelet and signet ring styled against minimalist dark knitwear.",
+        "alt": "Hand over dark coat wearing silver link bracelet and ring"
+      },
+      "raices-cadena-clavicula": {
+        "title": "Silver Figaro Line",
+        "description": "Alternating links resting cleanly along the collarbone with balanced weight and satin sheen.",
+        "alt": "Collarbone close-up featuring silver Figaro chain over black lapel"
+      },
+      "urbano-aros-ondulados": {
+        "title": "Minimal Wavy Hoop",
+        "description": "Fluid silver contour crafted for effortless, contemporary lightness.",
+        "alt": "Soft profile showing artisanal wavy silver hoop earring"
+      },
+      "filigrana-collar-aretes": {
+        "title": "Golden Light on Filigree",
+        "description": "Heritage goldsmith pieces catching the warm Cuzco sun across every delicate openwork curve.",
+        "alt": "Warmly lit portrait wearing matching silver filigree necklace and chandelier earrings"
+      },
+      "urbano-conjunto-celeste": {
+        "title": "Sky Blue & Silver Harmony",
+        "description": "Everyday pairing of medallion charm bracelet and dark stone ring echoing the Morphia palette.",
+        "alt": "Hands with ceramic mug in sky blue sweater wearing charm bracelet and dark stone ring"
+      },
+      "raices-anillo-mano": {
+        "title": "Classic Signet in Warm Light",
+        "description": "Polished silver planes with subtle engraved accents on a restrained signet silhouette.",
+        "alt": "Close-up of hand wearing rectangular silver signet ring in warm light"
+      },
+      "urbano-pendientes-largos": {
+        "title": "Silver Threads in Motion",
+        "description": "Ultra-fine threader drop earrings tracing a subtle line of light through the city.",
+        "alt": "Urban side profile featuring minimalist silver threader drop earrings"
+      }
+    }
+  },
   "cta": {
     "overline": "ANDEAN ATELIER",
     "title": "Find the Piece that Reflects Your Transformation",

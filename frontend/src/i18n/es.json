@@ -137,6 +137,142 @@
     "subtitle": "Creaciones esculpidas a mano en plata 950 y piedras seleccionadas por maestros artesanos.",
     "view_all": "VER TODO EL CATÁLOGO"
   },
+  "gallery": {
+    "overline": "LOOKBOOK EDITORIAL",
+    "title": "La Joya en Movimiento",
+    "subtitle": "Historias visuales de plata fina y filigrana andina pensadas para acompañar tanto momentos ceremoniales como la luz de cada día.",
+    "filter_label": "Filtrar fotografías por serie",
+    "filters": {
+      "all": "Todas",
+      "filigree": "Raíces & Filigrana",
+      "urban": "Estilo Cotidiano"
+    },
+    "series": {
+      "filigree": "Raíces & Filigrana",
+      "urban": "Estilo Cotidiano"
+    },
+    "showing_prefix": "Mostrando",
+    "showing_of": "de",
+    "showing_suffix": "fotografías",
+    "view_more": "Ver más fotografías",
+    "view_less": "Ver menos",
+    "open_photo": "Ampliar fotografía",
+    "lightbox": {
+      "dialog_label": "Visor de galería editorial",
+      "close": "Cerrar visor",
+      "prev": "Fotografía anterior",
+      "next": "Siguiente fotografía",
+      "explore_catalog": "Explorar en catálogo",
+      "explore_piece": "Ver pieza en detalle"
+    },
+    "items": {
+      "filigrana-retrato-conjunto": {
+        "title": "Conjunto Filigrana de Autor",
+        "description": "Collar calado y aretes largos trabajados en fina filigrana de plata sobre un retrato cálido de espíritu ceremonial.",
+        "alt": "Retrato editorial luciendo conjunto de collar y aretes largos en filigrana de plata Andean Morphia"
+      },
+      "urbano-arbol-vida-anillo-corona": {
+        "title": "Árbol de la Vida & Anillo Corona",
+        "description": "El medallón Árbol de la Vida en plata fina dialoga con el Anillo Corona en un estilismo urbano sobrio y contemporáneo.",
+        "alt": "Detalle editorial de dije Árbol de la Vida y Anillo Corona de plata sobre prendas oscuras"
+      },
+      "raices-manos-cielo": {
+        "title": "Pulso Andino Bajo el Cielo",
+        "description": "Tejido andino tradicional, luz de altura y delicadas piezas en plata acompañando el movimiento natural de la mano.",
+        "alt": "Mano luciendo pulsera y anillo artesanal junto a manta andina frente al cielo despejado"
+      },
+      "urbano-cafe-anillos": {
+        "title": "Ritual de Café & Plata",
+        "description": "Anillo espiral, sello oscuro y pulsera de eslabones combinados con el azul Morphia en una pausa cotidiana.",
+        "alt": "Manos sosteniendo una taza de café con suéter celeste, luciendo anillo espiral, sello y pulsera de plata"
+      },
+      "filigrana-peineta-espalda": {
+        "title": "Peineta Imperial en Filigrana",
+        "description": "Recogido escultórico coronado con peineta artesanal de filigrana, aretes calados y brazalete texturizado.",
+        "alt": "Vista posterior de peineta de filigrana de plata en cabello recogido acompañada de brazalete y aretes"
+      },
+      "urbano-dije-corazon-celeste": {
+        "title": "Corazón Calado en Celeste",
+        "description": "Dije en forma de corazón con trazo orgánico en plata fina, iluminado por la suavidad del tejido azul Morphia.",
+        "alt": "Dije artesanal de corazón calado en plata sobre cadena fina y suéter celeste"
+      },
+      "raices-cadena-camisa-negra": {
+        "title": "Cadena & Sellos de Origen",
+        "description": "Esencia atemporal en plata: cadena de eslabones clásicos y anillos sello en una composición de contraste cálido.",
+        "alt": "Retrato editorial con camisa negra abierta luciendo cadena clásica de plata, anillos sello y pulsera"
+      },
+      "urbano-pulsera-tulipan": {
+        "title": "Pulsera Medallones de Tulipán",
+        "description": "Tres pequeños medallones botánicos suspendidos sobre una cadena delicada que acompaña cada gesto de la muñeca.",
+        "alt": "Muñeca con suéter celeste luciendo pulsera de plata con tres medallones florales"
+      },
+      "filigrana-arete-largo": {
+        "title": "Cascada de Filigrana",
+        "description": "Hilos de plata entrelazados a mano que dibujan una silueta aérea y luminosa junto al perfil.",
+        "alt": "Primer plano de perfil con arete largo de filigrana de plata artesanal"
+      },
+      "urbano-aretes-mariposa": {
+        "title": "Destello Morphia & Campana",
+        "description": "Pequeño topo de mariposa Morphia acompañado de un pendiente colgante estilizado de líneas limpias.",
+        "alt": "Detalle de oreja luciendo topo de mariposa y arete colgante escultórico en plata"
+      },
+      "raices-mano-manta-andina": {
+        "title": "Texturas de Altura",
+        "description": "Anillo trenzado y pulsera clásica reposando sobre los tonos tierra y carmín de una manta tejida a telar.",
+        "alt": "Mano con anillo trenzado y pulsera de plata apoyada sobre manta andina tejida"
+      },
+      "raices-anillo-sello": {
+        "title": "Sello Esculpido al Sol",
+        "description": "Anillo sello de plata con textura grabada capturando los últimos destellos dorados de la tarde.",
+        "alt": "Detalle iluminado de manos luciendo anillo sello cuadrado de plata con relieve artesanal"
+      },
+      "urbano-anillo-espiral": {
+        "title": "Anillo Espiral Infinito",
+        "description": "Geometría envolvente en plata 950 que aporta carácter escultórico a los rituales diarios.",
+        "alt": "Mano sosteniendo taza de cerámica luciendo anillo de doble espiral en plata"
+      },
+      "filigrana-peineta-perfil": {
+        "title": "Perfil de Orfebrería Cusqueña",
+        "description": "Diálogo armónico entre la peineta calada y los pendientes de filigrana frente a fibras naturales trenzadas.",
+        "alt": "Perfil editorial luciendo peineta y aretes largos de filigrana frente a fondo de fibras naturales"
+      },
+      "urbano-pulsera-eslabones": {
+        "title": "Eslabones en Contraste",
+        "description": "Pulsera de eslabones orgánicos y anillo sello sobre tejidos oscuros de inspiración minimalista.",
+        "alt": "Mano sobre abrigo oscuro luciendo pulsera de eslabones de plata y anillo"
+      },
+      "raices-cadena-clavicula": {
+        "title": "Trazo Fígaro en Plata",
+        "description": "Eslabones alternados que descansan sobre la clavícula con peso equilibrado y brillo satinado.",
+        "alt": "Detalle de cuello luciendo cadena estilo fígaro de plata sobre solapa negra"
+      },
+      "urbano-aros-ondulados": {
+        "title": "Aro Ondulado Minimal",
+        "description": "Contorno fluido en plata fina pensado para un porte ligero, natural y contemporáneo.",
+        "alt": "Perfil suave mostrando aro ondulado de plata artesanal"
+      },
+      "filigrana-collar-aretes": {
+        "title": "Luz Dorada sobre Filigrana",
+        "description": "Piezas heredadas de tradición orfebre que reflejan la luz cálida de Cusco en cada calado.",
+        "alt": "Retrato iluminado con luz cálida luciendo collar y aretes de filigrana de plata"
+      },
+      "urbano-conjunto-celeste": {
+        "title": "Armonía Celeste & Plata",
+        "description": "Combinación cotidiana de pulsera de medallones y anillo con piedra oscura en sintonía con la paleta Morphia.",
+        "alt": "Manos con taza beige y suéter celeste luciendo pulsera de dijes y anillo de piedra oscura"
+      },
+      "raices-anillo-mano": {
+        "title": "Sello Clásico en Luz Cálida",
+        "description": "Superficie pulida con sutiles acentos grabados en un anillo sello de proporciones sobrias.",
+        "alt": "Primer plano de mano con anillo sello rectangular de plata bajo luz cálida"
+      },
+      "urbano-pendientes-largos": {
+        "title": "Hilos de Plata en Movimiento",
+        "description": "Pendientes largos ultrafinos que dibujan una línea sutil de luz con cada paso en la ciudad.",
+        "alt": "Retrato urbano de perfil luciendo pendientes largos minimalistas tipo hilo en plata"
+      }
+    }
+  },
   "cta": {
     "overline": "ATELIER ANDINO",
     "title": "Encuentra la Pieza que Refleje tu Transformación",
