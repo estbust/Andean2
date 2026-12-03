@@ -162,8 +162,8 @@
       "close": "Cerrar visor",
       "prev": "Fotografía anterior",
       "next": "Siguiente fotografía",
-      "explore_catalog": "Explorar en catálogo",
-      "explore_piece": "Ver pieza en detalle"
+      "explore_catalog": "Ver catálogo",
+      "explore_piece": "Ver pieza"
     },
     "items": {
       "filigrana-retrato-conjunto": {
