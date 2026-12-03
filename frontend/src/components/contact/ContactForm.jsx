@@ -98,7 +98,7 @@ export default function ContactForm({ prefilledMessage = '' }) {
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           {status === 'error' && (
-            <div className="p-4 bg-[#FDF4F4] border border-alert/30 rounded-sm text-alert text-sm">
+            <div className="p-4 bg-[#FDF4F4] border border-alert/30 rounded-sm text-alert text-sm animate-fadeIn">
               <p className="font-medium">{t('contact.error_title')}</p>
               <p className="font-light text-xs mt-1">{errorMessage}</p>
             </div>
@@ -122,7 +122,7 @@ export default function ContactForm({ prefilledMessage = '' }) {
               disabled={status === 'submitting'}
             />
             {fieldErrors.name && (
-              <p className="mt-1.5 text-xs text-alert font-sans">{fieldErrors.name}</p>
+              <p className="mt-1.5 text-xs text-alert font-sans animate-fadeIn">{fieldErrors.name}</p>
             )}
           </div>
 
@@ -144,7 +144,7 @@ export default function ContactForm({ prefilledMessage = '' }) {
               disabled={status === 'submitting'}
             />
             {fieldErrors.email && (
-              <p className="mt-1.5 text-xs text-alert font-sans">{fieldErrors.email}</p>
+              <p className="mt-1.5 text-xs text-alert font-sans animate-fadeIn">{fieldErrors.email}</p>
             )}
           </div>
 
@@ -166,7 +166,7 @@ export default function ContactForm({ prefilledMessage = '' }) {
               disabled={status === 'submitting'}
             />
             {fieldErrors.message && (
-              <p className="mt-1.5 text-xs text-alert font-sans">{fieldErrors.message}</p>
+              <p className="mt-1.5 text-xs text-alert font-sans animate-fadeIn">{fieldErrors.message}</p>
             )}
           </div>
 

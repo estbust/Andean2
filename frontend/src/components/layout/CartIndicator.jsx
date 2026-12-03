@@ -1,10 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '../../i18n';
 import minimalistLogo from '../../assets/minimalist-logo.svg';
+import useAnimatedPresence from '../../hooks/useAnimatedPresence';
 
 export default function CartIndicator() {
   const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const { shouldRender, isVisible } = useAnimatedPresence(isOpen, 200);
   const containerRef = useRef(null);
   const hoverTimeoutRef = useRef(null);
 
@@ -106,11 +108,15 @@ export default function CartIndicator() {
       </button>
 
       {/* Popover / Tooltip */}
-      {isOpen && (
+      {shouldRender && (
         <div
           role="dialog"
           aria-live="polite"
-          className="absolute right-0 top-full mt-2 w-72 bg-white/95 backdrop-blur-md border border-[rgba(230,216,195,0.7)] rounded-md shadow-card p-4 z-50 animate-fadeIn text-left pointer-events-auto"
+          className={`absolute right-0 top-full mt-2 w-72 bg-white/95 backdrop-blur-md border border-[rgba(230,216,195,0.7)] rounded-md shadow-card p-4 z-50 text-left origin-top-right transition-all duration-200 ease-out ${
+            isVisible
+              ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
+              : 'opacity-0 -translate-y-1.5 scale-[0.98] pointer-events-none'
+          }`}
         >
           {/* Header with Morphia Butterfly Icon & Subtle Tag */}
           <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[rgba(230,216,195,0.5)]">

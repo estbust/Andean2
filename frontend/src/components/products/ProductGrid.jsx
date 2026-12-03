@@ -80,6 +80,7 @@ export default function ProductGrid({
           key={product.id || product.slug}
           product={product}
           priority={index < 4}
+          staggerDelay={Math.min((index % 9) * 45, 360)}
         />
       ))}
     </div>

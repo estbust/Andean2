@@ -74,7 +74,7 @@ export default function CatalogPage() {
             <button
               type="button"
               onClick={() => handleSelectCategory('')}
-              className={`px-4 py-2 rounded-btn font-sans text-xs uppercase tracking-wider transition-all duration-200 ${
+              className={`px-4 py-2 rounded-btn font-sans text-xs uppercase tracking-wider transition-all duration-200 active:scale-[0.98] ${
                 !categoryParam
                   ? 'bg-text-primary text-canvas shadow-xs font-semibold'
                   : 'bg-surface text-text-secondary border border-[rgba(230,216,195,0.7)] hover:text-text-primary hover:border-text-primary'
@@ -91,7 +91,7 @@ export default function CatalogPage() {
                   key={cat.id || cat.slug}
                   type="button"
                   onClick={() => handleSelectCategory(cat.slug)}
-                  className={`px-4 py-2 rounded-btn font-sans text-xs uppercase tracking-wider transition-all duration-200 ${
+                  className={`px-4 py-2 rounded-btn font-sans text-xs uppercase tracking-wider transition-all duration-200 active:scale-[0.98] ${
                     isActive
                       ? 'bg-text-primary text-canvas shadow-xs font-semibold'
                       : 'bg-surface text-text-secondary border border-[rgba(230,216,195,0.7)] hover:text-text-primary hover:border-text-primary'
@@ -114,6 +114,7 @@ export default function CatalogPage() {
 
         {/* Product Grid */}
         <ProductGrid
+          key={categoryParam || 'all'}
           products={visibleProducts}
           loading={loading}
           error={error}

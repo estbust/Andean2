@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n';
 import { getOptimizedImageUrl } from '../../utils/imageUrl';
 
-export default function ProductCard({ product, priority = false }) {
+export default function ProductCard({ product, priority = false, staggerDelay }) {
   const { language } = useLanguage();
   const [hasImageError, setHasImageError] = useState(false);
 
@@ -21,11 +21,13 @@ export default function ProductCard({ product, priority = false }) {
   // Format price
   const formattedPrice = Number(product.price).toFixed(2);
   const optimizedImageUrl = getOptimizedImageUrl(product.image, { width: 700 });
+  const hasStagger = typeof staggerDelay === 'number';
 
   return (
     <Link
       to={`/producto/${product.slug}`}
-      className="group block bg-surface rounded-md border border-[rgba(230,216,195,0.6)] overflow-hidden shadow-sm hover:shadow-card transition-all duration-300 ease-out focus:outline-none focus:ring-1 focus:ring-text-primary card-shimmer"
+      style={hasStagger ? { animationDelay: `${staggerDelay}ms` } : undefined}
+      className={`${hasStagger ? 'stagger-card-enter ' : ''}group block bg-surface rounded-md border border-[rgba(230,216,195,0.6)] overflow-hidden shadow-sm hover:shadow-card transition-all duration-300 ease-out active:scale-[0.98] focus:outline-none focus:ring-1 focus:ring-text-primary card-shimmer`}
     >
       {/* 4:5 Aspect Ratio Image Container */}
       <div className="relative aspect-[4/5] bg-canvas overflow-hidden flex items-center justify-center p-6">

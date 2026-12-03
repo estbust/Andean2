@@ -2,10 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n';
 import Button from '../ui/Button';
+import useAnimatedPresence from '../../hooks/useAnimatedPresence';
 
 export default function SizeGuideModal({ isOpen, onClose }) {
   const { t, language } = useLanguage();
   const modalRef = useRef(null);
+  const { shouldRender, isVisible } = useAnimatedPresence(isOpen, 260);
 
   // Close on Escape key press
   useEffect(() => {
@@ -21,9 +23,9 @@ export default function SizeGuideModal({ isOpen, onClose }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Lock body scroll when modal is open
+  // Lock body scroll while modal is mounted (including exit transition)
   useEffect(() => {
-    if (isOpen) {
+    if (shouldRender) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
@@ -31,14 +33,14 @@ export default function SizeGuideModal({ isOpen, onClose }) {
     return () => {
       document.body.style.overflow = 'unset';
     };
-  }, [isOpen]);
+  }, [shouldRender]);
 
   const conciergeMessage =
     language === 'en'
       ? encodeURIComponent('Hello, I need assistance with ring sizing')
       : encodeURIComponent('Hola, necesito asesoría con la talla de un anillo');
 
-  if (!isOpen) return null;
+  if (!shouldRender) return null;
 
   const sizeTableData = [
     { amSize: '12', diameter: '16.5 mm', circ: '51.8 mm', usSize: '6' },
@@ -55,11 +57,15 @@ export default function SizeGuideModal({ isOpen, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="size-guide-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 animate-fadeIn"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 ${
+        isVisible ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-text-primary/60 backdrop-blur-sm transition-opacity duration-300"
+        className={`fixed inset-0 bg-text-primary/60 backdrop-blur-sm transition-opacity duration-300 ease-out ${
+          isVisible ? 'opacity-100' : 'opacity-0'
+        }`}
         onClick={onClose}
         aria-hidden="true"
       />
@@ -67,7 +73,11 @@ export default function SizeGuideModal({ isOpen, onClose }) {
       {/* Modal Dialog Content */}
       <div
         ref={modalRef}
-        className="relative w-full max-w-2xl bg-canvas border border-[rgba(230,216,195,0.8)] rounded-md shadow-drawer overflow-hidden flex flex-col max-h-[90vh] z-10"
+        className={`relative w-full max-w-2xl bg-canvas border border-[rgba(230,216,195,0.8)] rounded-md shadow-drawer overflow-hidden flex flex-col max-h-[90vh] z-10 transition-all duration-300 ease-out ${
+          isVisible
+            ? 'opacity-100 translate-y-0 sm:scale-100'
+            : 'opacity-0 translate-y-3 sm:translate-y-0 sm:scale-[0.97]'
+        }`}
       >
         {/* Modal Top Header Bar */}
         <div className="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-[rgba(230,216,195,0.7)] bg-[#F4ECE7]">

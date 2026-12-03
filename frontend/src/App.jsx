@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './i18n';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
@@ -29,19 +29,29 @@ function NotFoundPage() {
   );
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <div key={location.pathname} className="page-enter">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/nosotros" element={<AboutPage />} />
+        <Route path="/catalogo" element={<CatalogPage />} />
+        <Route path="/producto/:slug" element={<ProductDetailPage />} />
+        <Route path="/contacto" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
         <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/nosotros" element={<AboutPage />} />
-            <Route path="/catalogo" element={<CatalogPage />} />
-            <Route path="/producto/:slug" element={<ProductDetailPage />} />
-            <Route path="/contacto" element={<ContactPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <AnimatedRoutes />
         </Layout>
       </BrowserRouter>
     </LanguageProvider>

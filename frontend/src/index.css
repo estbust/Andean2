@@ -266,6 +266,68 @@
       visibility 0s linear 0s;
   }
 
+  /* Editorial Page Transition (opacity-only to keep fixed containing blocks intact) */
+  @keyframes pageDissolve {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .page-enter {
+    animation: pageDissolve 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Catalog & Gallery Micro-Stagger Entrance (backwards releases transform on finish) */
+  @keyframes cardStaggerEnter {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .stagger-card-enter {
+    animation: cardStaggerEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Lightbox Photo Switch Soft Transition */
+  @keyframes softFadeScale {
+    0% {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .lightbox-image-enter {
+    animation: softFadeScale 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Hero Editorial Copy Stagger Entrance */
+  @keyframes heroCopyEnter {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero-text-enter {
+    animation: heroCopyEnter 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-ken-burns {
       animation: none !important;
@@ -275,6 +337,15 @@
     .hero-progress-bar {
       animation: none !important;
       width: 100%;
+    }
+
+    .page-enter,
+    .stagger-card-enter,
+    .lightbox-image-enter,
+    .hero-text-enter,
+    .animate-fadeIn {
+      animation: none !important;
+      animation-delay: 0s !important;
     }
 
     .mobile-drawer,

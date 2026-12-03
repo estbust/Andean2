@@ -204,7 +204,10 @@ export default function HeroSection() {
           <div className="w-full md:w-[50%] lg:w-[52%] px-5 pt-6 pb-8 sm:px-10 sm:py-10 md:px-8 md:py-14 lg:px-16 lg:py-20 flex flex-col justify-center bg-canvas">
             <div className="max-w-xl">
               {/* Provenance Badge */}
-              <div className="inline-flex items-center space-x-2.5 mb-3 md:mb-6">
+              <div
+                style={{ animationDelay: '0ms' }}
+                className="hero-text-enter inline-flex items-center space-x-2.5 mb-3 md:mb-6"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-gold-accent" />
                 <span className="label-caps text-text-secondary">
                   {t('hero.badge')}
@@ -213,17 +216,26 @@ export default function HeroSection() {
               </div>
 
               {/* Display Headline */}
-              <h1 className="font-serif text-[32px] leading-[40px] tracking-[-0.01em] font-normal sm:text-[38px] sm:leading-[46px] lg:text-[56px] lg:leading-[64px] lg:tracking-[-0.02em] text-text-primary mb-3 md:mb-6 text-balance">
+              <h1
+                style={{ animationDelay: '70ms' }}
+                className="hero-text-enter font-serif text-[32px] leading-[40px] tracking-[-0.01em] font-normal sm:text-[38px] sm:leading-[46px] lg:text-[56px] lg:leading-[64px] lg:tracking-[-0.02em] text-text-primary mb-3 md:mb-6 text-balance"
+              >
                 {t('hero.title')}
               </h1>
 
               {/* Subtitle */}
-              <p className="font-sans text-[15px] leading-[24px] tracking-[0.005em] font-light md:text-[17px] md:leading-[28px] md:tracking-[0.01em] text-text-secondary mb-6 md:mb-10 text-balance">
+              <p
+                style={{ animationDelay: '140ms' }}
+                className="hero-text-enter font-sans text-[15px] leading-[24px] tracking-[0.005em] font-light md:text-[17px] md:leading-[28px] md:tracking-[0.01em] text-text-secondary mb-6 md:mb-10 text-balance"
+              >
                 {t('hero.subtitle')}
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-0 sm:space-x-5">
+              <div
+                style={{ animationDelay: '200ms' }}
+                className="hero-text-enter flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-0 sm:space-x-5"
+              >
                 <Button to="/catalogo" variant="primary" className="!py-3.5 sm:!py-4">
                   {t('hero.explore')}
                 </Button>

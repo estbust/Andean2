@@ -14,7 +14,7 @@ export default function Button({
   icon: Icon,
   ...props
 }) {
-  const baseClasses = "inline-flex items-center justify-center font-sans uppercase font-semibold text-center transition-all duration-300 ease-out select-none tracking-[0.12em] focus:outline-none focus:ring-1 focus:ring-text-primary";
+  const baseClasses = "inline-flex items-center justify-center font-sans uppercase font-semibold text-center transition-all duration-300 ease-out active:scale-[0.98] disabled:active:scale-100 select-none tracking-[0.12em] focus:outline-none focus:ring-1 focus:ring-text-primary";
   
   const sizeClasses = {
     sm: "text-[11px] px-5 py-2.5 rounded-[3px]",

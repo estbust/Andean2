@@ -1,22 +1,34 @@
 import React from 'react';
+import useScrollReveal from '../../hooks/useScrollReveal';
 
 export default function FiligreeDivider({
   variant = 'morphia',
   className = '',
   spacing = 'py-10 lg:py-14',
 }) {
+  const [ref, isVisible] = useScrollReveal({ threshold: 0.2, once: true });
+
   return (
     <div
+      ref={ref}
       role="separator"
       aria-hidden="true"
       className={`w-full max-w-layout mx-auto px-6 sm:px-12 lg:px-16 flex items-center justify-center ${spacing} ${className}`}
     >
       <div className="flex items-center justify-center w-full max-w-3xl">
-        {/* Left hairline with soft gradient fade */}
-        <div className="flex-grow h-px bg-gradient-to-r from-transparent via-[rgba(230,216,195,0.7)] to-gold-accent/50" />
+        {/* Left hairline unfolding from center */}
+        <div
+          className={`flex-grow h-px bg-gradient-to-r from-transparent via-[rgba(230,216,195,0.7)] to-gold-accent/50 origin-right transition-transform duration-700 ease-out motion-reduce:transition-none motion-reduce:scale-x-100 ${
+            isVisible ? 'scale-x-100' : 'scale-x-0'
+          }`}
+        />
 
         {/* Center Filigree Emblem */}
-        <div className="flex items-center justify-center px-4 space-x-2 text-gold-accent select-none">
+        <div
+          className={`flex items-center justify-center px-4 space-x-2 text-gold-accent select-none transition-all duration-500 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:scale-100 ${
+            isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
+          }`}
+        >
           <span className="w-1 h-1 rounded-full bg-gold-accent/60" />
 
           {variant === 'morphia' && (
@@ -60,8 +72,12 @@ export default function FiligreeDivider({
           <span className="w-1 h-1 rounded-full bg-gold-accent/60" />
         </div>
 
-        {/* Right hairline with soft gradient fade */}
-        <div className="flex-grow h-px bg-gradient-to-l from-transparent via-[rgba(230,216,195,0.7)] to-gold-accent/50" />
+        {/* Right hairline unfolding from center */}
+        <div
+          className={`flex-grow h-px bg-gradient-to-l from-transparent via-[rgba(230,216,195,0.7)] to-gold-accent/50 origin-left transition-transform duration-700 ease-out motion-reduce:transition-none motion-reduce:scale-x-100 ${
+            isVisible ? 'scale-x-100' : 'scale-x-0'
+          }`}
+        />
       </div>
     </div>
   );

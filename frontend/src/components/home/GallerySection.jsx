@@ -4,6 +4,7 @@ import { useLanguage } from '../../i18n';
 import { GALLERY_ITEMS } from '../../data/galleryItems';
 import Button from '../ui/Button';
 import ScrollReveal from '../ui/ScrollReveal';
+import useAnimatedPresence from '../../hooks/useAnimatedPresence';
 
 const INITIAL_VISIBLE = 6;
 const STEP = 6;
@@ -48,6 +49,27 @@ export default function GallerySection() {
 
   const isLightboxOpen = lightboxIndex !== null && filteredItems[lightboxIndex] !== undefined;
   const activeItem = isLightboxOpen ? filteredItems[lightboxIndex] : null;
+  const { shouldRender: shouldRenderLightbox, isVisible: isLightboxVisible } =
+    useAnimatedPresence(isLightboxOpen, 260);
+  const [renderedLightbox, setRenderedLightbox] = useState(null);
+
+  useEffect(() => {
+    if (activeItem) {
+      setRenderedLightbox({
+        item: activeItem,
+        index: lightboxIndex,
+        total: filteredItems.length,
+      });
+    } else if (!shouldRenderLightbox) {
+      setRenderedLightbox(null);
+    }
+  }, [activeItem, lightboxIndex, filteredItems.length, shouldRenderLightbox]);
+
+  const renderedItem = activeItem || renderedLightbox?.item || null;
+  const renderedIndex = activeItem ? lightboxIndex : (renderedLightbox?.index ?? 0);
+  const renderedTotal = activeItem
+    ? filteredItems.length
+    : (renderedLightbox?.total ?? filteredItems.length);
 
   const handleSelectSeries = (series) => {
     if (series === activeSeries) return;
@@ -92,9 +114,9 @@ export default function GallerySection() {
     });
   }, [filteredItems.length]);
 
-  // Body scroll lock while Lightbox is open
+  // Body scroll lock while Lightbox is mounted (including exit transition)
   useEffect(() => {
-    if (isLightboxOpen) {
+    if (shouldRenderLightbox) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
@@ -102,14 +124,14 @@ export default function GallerySection() {
     return () => {
       document.body.style.overflow = 'unset';
     };
-  }, [isLightboxOpen]);
+  }, [shouldRenderLightbox]);
 
-  // Move focus into Lightbox when opened
+  // Move focus into Lightbox once mounted
   useEffect(() => {
-    if (isLightboxOpen) {
+    if (shouldRenderLightbox && isLightboxOpen) {
       closeBtnRef.current?.focus();
     }
-  }, [isLightboxOpen]);
+  }, [shouldRenderLightbox, isLightboxOpen]);
 
   // Keyboard navigation inside Lightbox
   useEffect(() => {
@@ -160,7 +182,7 @@ export default function GallerySection() {
   ];
 
   const activeCatalogLabel =
-    activeItem?.catalogTo?.startsWith('/producto/')
+    renderedItem?.catalogTo?.startsWith('/producto/')
       ? t('gallery.lightbox.explore_piece')
       : t('gallery.lightbox.explore_catalog');
 
@@ -203,7 +225,7 @@ export default function GallerySection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleSelectSeries(tab.key)}
-                    className={`px-4 py-2 rounded-btn font-sans text-xs uppercase tracking-wider transition-all duration-200 inline-flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-text-primary ${
+                    className={`px-4 py-2 rounded-btn font-sans text-xs uppercase tracking-wider transition-all duration-200 active:scale-[0.98] inline-flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-text-primary ${
                       isActive
                         ? 'bg-text-primary text-canvas shadow-xs font-semibold'
                         : 'bg-surface text-text-secondary border border-[rgba(230,216,195,0.7)] hover:text-text-primary hover:border-text-primary'
@@ -222,6 +244,7 @@ export default function GallerySection() {
 
         {/* Multi-column Masonry Lookbook Grid (always opacity-100, never wrapped in ScrollReveal) */}
         <div
+          key={activeSeries}
           role="tabpanel"
           aria-label={tabs.find((tab) => tab.key === activeSeries)?.label}
           className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-5"
@@ -237,7 +260,8 @@ export default function GallerySection() {
                 type="button"
                 onClick={(e) => openLightbox(idx, e.currentTarget)}
                 aria-label={`${title} — ${t('gallery.open_photo')}`}
-                className="group relative break-inside-avoid mb-4 sm:mb-5 w-full block text-left rounded-md overflow-hidden bg-warm/25 border border-[rgba(230,216,195,0.75)] shadow-card transition-shadow duration-300 hover:shadow-drawer focus:outline-none focus:ring-2 focus:ring-gold-accent/70 cursor-zoom-in"
+                style={{ animationDelay: `${(idx % STEP) * 45}ms` }}
+                className="stagger-card-enter group relative break-inside-avoid mb-4 sm:mb-5 w-full block text-left rounded-md overflow-hidden bg-warm/25 border border-[rgba(230,216,195,0.75)] shadow-card transition-all duration-300 hover:shadow-drawer active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-gold-accent/70 cursor-zoom-in"
               >
                 <div
                   className="relative w-full overflow-hidden"
@@ -341,150 +365,168 @@ export default function GallerySection() {
       </div>
 
       {/* Fullscreen Editorial Lightbox */}
-      {isLightboxOpen && activeItem && (
+      {shouldRenderLightbox && renderedItem && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={t('gallery.lightbox.dialog_label')}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeLightbox();
-          }}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="fixed inset-0 z-50 bg-[#1E1B18]/92 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 lg:p-8 animate-fadeIn select-none"
+          className={`fixed inset-0 z-50 flex flex-col justify-between p-4 sm:p-6 lg:p-8 select-none ${
+            isLightboxVisible ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
         >
-          {/* Top Bar */}
-          <div className="w-full max-w-layout mx-auto flex items-center justify-between text-canvas">
-            <div className="inline-flex items-center gap-3">
-              <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-warm/90 font-medium">
-                {`${lightboxIndex + 1} / ${filteredItems.length}`}
-              </span>
-              <span className="w-1 h-1 rounded-full bg-gold-accent hidden sm:inline-block" />
-              <span className="hidden sm:inline-block font-sans text-[11px] uppercase tracking-[0.16em] text-warm/75">
-                {t(`gallery.series.${activeItem.series}`)}
-              </span>
-            </div>
+          {/* Animated Backdrop */}
+          <div
+            aria-hidden="true"
+            onClick={closeLightbox}
+            className={`fixed inset-0 bg-[#1E1B18]/92 backdrop-blur-md transition-opacity duration-300 ease-out ${
+              isLightboxVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
 
-            <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={closeLightbox}
-              aria-label={t('gallery.lightbox.close')}
-              className="w-10 h-10 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas flex items-center justify-center text-xl leading-none transition-colors focus:outline-none focus:ring-2 focus:ring-gold-accent"
-            >
-              ×
-            </button>
-          </div>
-
-          {/* Main Image Stage with Prev / Next */}
+          {/* Animated Content Container */}
           <div
             onClick={(e) => {
               if (e.target === e.currentTarget) closeLightbox();
             }}
-            className="flex-1 min-h-0 w-full max-w-layout mx-auto flex items-center justify-center gap-3 sm:gap-6 py-3 sm:py-4"
+            className={`relative z-10 flex-1 min-h-0 flex flex-col justify-between transition-all duration-300 ease-out ${
+              isLightboxVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.97]'
+            }`}
           >
-            <button
-              type="button"
-              onClick={goToPrev}
-              aria-label={t('gallery.lightbox.prev')}
-              className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
-            >
-              <svg
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <div className="relative flex items-center justify-center max-h-full max-w-full">
-              <img
-                key={activeItem.id}
-                src={activeItem.src}
-                alt={t(`gallery.items.${activeItem.id}.alt`)}
-                width={activeItem.width}
-                height={activeItem.height}
-                decoding="async"
-                className="max-h-[58vh] sm:max-h-[70vh] w-auto max-w-full object-contain rounded-sm shadow-drawer"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={goToNext}
-              aria-label={t('gallery.lightbox.next')}
-              className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
-            >
-              <svg
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Bottom Caption & Catalog Link */}
-          <div className="w-full max-w-3xl mx-auto border-t border-warm/15 pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-canvas">
-            <div className="min-w-0">
-              <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-gold-accent font-semibold block mb-1">
-                {t(`gallery.series.${activeItem.series}`)}
-              </span>
-              <h3 className="font-serif text-lg sm:text-2xl text-canvas leading-snug mb-1">
-                {t(`gallery.items.${activeItem.id}.title`)}
-              </h3>
-              <p className="font-sans text-xs sm:text-sm text-warm/80 font-light leading-relaxed max-w-xl">
-                {t(`gallery.items.${activeItem.id}.description`)}
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-              {/* Mobile Prev / Next controls */}
-              <div className="flex sm:hidden items-center gap-2">
-                <button
-                  type="button"
-                  onClick={goToPrev}
-                  aria-label={t('gallery.lightbox.prev')}
-                  className="w-9 h-9 rounded-full border border-warm/25 bg-white/5 text-canvas flex items-center justify-center"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={goToNext}
-                  aria-label={t('gallery.lightbox.next')}
-                  className="w-9 h-9 rounded-full border border-warm/25 bg-white/5 text-canvas flex items-center justify-center"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
+            {/* Top Bar */}
+            <div className="w-full max-w-layout mx-auto flex items-center justify-between text-canvas">
+              <div className="inline-flex items-center gap-3">
+                <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-warm/90 font-medium">
+                  {`${renderedIndex + 1} / ${renderedTotal}`}
+                </span>
+                <span className="w-1 h-1 rounded-full bg-gold-accent hidden sm:inline-block" />
+                <span className="hidden sm:inline-block font-sans text-[11px] uppercase tracking-[0.16em] text-warm/75">
+                  {t(`gallery.series.${renderedItem.series}`)}
+                </span>
               </div>
 
-              <Link
-                to={activeItem.catalogTo}
+              <button
+                ref={closeBtnRef}
+                type="button"
                 onClick={closeLightbox}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-btn border border-warm/35 bg-white/5 hover:bg-canvas hover:text-text-primary text-canvas font-sans text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold-accent"
+                aria-label={t('gallery.lightbox.close')}
+                className="w-10 h-10 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas flex items-center justify-center text-xl leading-none transition-colors focus:outline-none focus:ring-2 focus:ring-gold-accent"
               >
-                <span>{activeCatalogLabel}</span>
+                ×
+              </button>
+            </div>
+
+            {/* Main Image Stage with Prev / Next */}
+            <div
+              onClick={(e) => {
+                if (e.target === e.currentTarget) closeLightbox();
+              }}
+              className="flex-1 min-h-0 w-full max-w-layout mx-auto flex items-center justify-center gap-3 sm:gap-6 py-3 sm:py-4"
+            >
+              <button
+                type="button"
+                onClick={goToPrev}
+                aria-label={t('gallery.lightbox.prev')}
+                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
+              >
                 <svg
-                  className="w-3.5 h-3.5"
+                  className="w-5 h-5"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="1.6"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
-              </Link>
+              </button>
+
+              <div className="relative flex items-center justify-center max-h-full max-w-full">
+                <img
+                  key={renderedItem.id}
+                  src={renderedItem.src}
+                  alt={t(`gallery.items.${renderedItem.id}.alt`)}
+                  width={renderedItem.width}
+                  height={renderedItem.height}
+                  decoding="async"
+                  className="lightbox-image-enter max-h-[58vh] sm:max-h-[70vh] w-auto max-w-full object-contain rounded-sm shadow-drawer"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={goToNext}
+                aria-label={t('gallery.lightbox.next')}
+                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
+              >
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Bottom Caption & Catalog Link */}
+            <div className="w-full max-w-3xl mx-auto border-t border-warm/15 pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-canvas">
+              <div className="min-w-0">
+                <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-gold-accent font-semibold block mb-1">
+                  {t(`gallery.series.${renderedItem.series}`)}
+                </span>
+                <h3 className="font-serif text-lg sm:text-2xl text-canvas leading-snug mb-1">
+                  {t(`gallery.items.${renderedItem.id}.title`)}
+                </h3>
+                <p className="font-sans text-xs sm:text-sm text-warm/80 font-light leading-relaxed max-w-xl">
+                  {t(`gallery.items.${renderedItem.id}.description`)}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                {/* Mobile Prev / Next controls */}
+                <div className="flex sm:hidden items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={goToPrev}
+                    aria-label={t('gallery.lightbox.prev')}
+                    className="w-9 h-9 rounded-full border border-warm/25 bg-white/5 text-canvas flex items-center justify-center"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goToNext}
+                    aria-label={t('gallery.lightbox.next')}
+                    className="w-9 h-9 rounded-full border border-warm/25 bg-white/5 text-canvas flex items-center justify-center"
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+
+                <Link
+                  to={renderedItem.catalogTo}
+                  onClick={closeLightbox}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-btn border border-warm/35 bg-white/5 hover:bg-canvas hover:text-text-primary text-canvas font-sans text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold-accent"
+                >
+                  <span>{activeCatalogLabel}</span>
+                  <svg
+                    className="w-3.5 h-3.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                  </svg>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
