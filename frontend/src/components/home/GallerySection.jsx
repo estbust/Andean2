@@ -227,7 +227,7 @@ export default function GallerySection() {
                     onClick={() => handleSelectSeries(tab.key)}
                     className={`px-4 py-2 rounded-btn font-sans text-xs uppercase tracking-wider transition-all duration-200 active:scale-[0.98] inline-flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-text-primary ${
                       isActive
-                        ? 'bg-text-primary text-canvas shadow-xs font-semibold'
+                        ? 'bg-text-primary text-canvas shadow-sm font-semibold'
                         : 'bg-surface text-text-secondary border border-[rgba(230,216,195,0.7)] hover:text-text-primary hover:border-text-primary'
                     }`}
                   >
@@ -280,7 +280,7 @@ export default function GallerySection() {
                   {/* Subtle top-right atelier expand indicator on desktop hover */}
                   <span
                     aria-hidden="true"
-                    className="hidden sm:inline-flex items-center justify-center absolute top-3 right-3 w-8 h-8 rounded-full bg-text-primary/70 text-canvas backdrop-blur-xs opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
+                    className="hidden sm:inline-flex items-center justify-center absolute top-3 right-3 w-8 h-8 rounded-full bg-text-primary/70 text-canvas backdrop-blur-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300"
                   >
                     <svg
                       className="w-3.5 h-3.5"
@@ -380,7 +380,7 @@ export default function GallerySection() {
           <div
             aria-hidden="true"
             onClick={closeLightbox}
-            className={`fixed inset-0 bg-[#1E1B18]/92 backdrop-blur-md transition-opacity duration-300 ease-out ${
+            className={`fixed inset-0 bg-[#1E1B18]/95 backdrop-blur-md transition-opacity duration-300 ease-out ${
               isLightboxVisible ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -395,13 +395,13 @@ export default function GallerySection() {
             }`}
           >
             {/* Top Bar */}
-            <div className="w-full max-w-layout mx-auto flex items-center justify-between text-canvas">
+            <div className="w-full max-w-layout mx-auto flex items-center justify-between text-[#F8F2E4]">
               <div className="inline-flex items-center gap-3">
-                <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-warm/90 font-medium">
+                <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#F8F2E4] font-medium">
                   {`${renderedIndex + 1} / ${renderedTotal}`}
                 </span>
                 <span className="w-1 h-1 rounded-full bg-gold-accent hidden sm:inline-block" />
-                <span className="hidden sm:inline-block font-sans text-[11px] uppercase tracking-[0.16em] text-warm/75">
+                <span className="hidden sm:inline-block font-sans text-[11px] uppercase tracking-[0.16em] text-warm/90">
                   {t(`gallery.series.${renderedItem.series}`)}
                 </span>
               </div>
@@ -411,9 +411,19 @@ export default function GallerySection() {
                 type="button"
                 onClick={closeLightbox}
                 aria-label={t('gallery.lightbox.close')}
-                className="w-10 h-10 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas flex items-center justify-center text-xl leading-none transition-colors focus:outline-none focus:ring-2 focus:ring-gold-accent"
+                className="w-10 h-10 rounded-full border border-warm/40 bg-black/45 text-[#F8F2E4] hover:bg-canvas hover:text-text-primary flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold-accent"
               >
-                ×
+                <svg
+                  className="w-5 h-5 stroke-current"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </button>
             </div>
 
@@ -428,7 +438,7 @@ export default function GallerySection() {
                 type="button"
                 onClick={goToPrev}
                 aria-label={t('gallery.lightbox.prev')}
-                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
+                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/40 bg-black/45 hover:bg-canvas hover:text-text-primary text-[#F8F2E4] transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
               >
                 <svg
                   className="w-5 h-5"
@@ -457,7 +467,7 @@ export default function GallerySection() {
                 type="button"
                 onClick={goToNext}
                 aria-label={t('gallery.lightbox.next')}
-                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/25 bg-white/5 hover:bg-white/15 text-canvas transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
+                className="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-warm/40 bg-black/45 hover:bg-canvas hover:text-text-primary text-[#F8F2E4] transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-gold-accent"
               >
                 <svg
                   className="w-5 h-5"
@@ -472,15 +482,15 @@ export default function GallerySection() {
             </div>
 
             {/* Bottom Caption & Catalog Link */}
-            <div className="w-full max-w-3xl mx-auto border-t border-warm/15 pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-canvas">
+            <div className="w-full max-w-3xl mx-auto border-t border-warm/20 pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-[#F8F2E4]">
               <div className="min-w-0">
                 <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-gold-accent font-semibold block mb-1">
                   {t(`gallery.series.${renderedItem.series}`)}
                 </span>
-                <h3 className="font-serif text-lg sm:text-2xl text-canvas leading-snug mb-1">
+                <h3 className="font-serif text-lg sm:text-2xl text-[#F8F2E4] leading-snug mb-1">
                   {t(`gallery.items.${renderedItem.id}.title`)}
                 </h3>
-                <p className="font-sans text-xs sm:text-sm text-warm/80 font-light leading-relaxed max-w-xl">
+                <p className="font-sans text-xs sm:text-sm text-warm/90 font-light leading-relaxed max-w-xl">
                   {t(`gallery.items.${renderedItem.id}.description`)}
                 </p>
               </div>
@@ -492,7 +502,7 @@ export default function GallerySection() {
                     type="button"
                     onClick={goToPrev}
                     aria-label={t('gallery.lightbox.prev')}
-                    className="w-9 h-9 rounded-full border border-warm/25 bg-white/5 text-canvas flex items-center justify-center"
+                    className="w-9 h-9 rounded-full border border-warm/40 bg-black/45 hover:bg-canvas hover:text-text-primary text-[#F8F2E4] flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-gold-accent"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -502,7 +512,7 @@ export default function GallerySection() {
                     type="button"
                     onClick={goToNext}
                     aria-label={t('gallery.lightbox.next')}
-                    className="w-9 h-9 rounded-full border border-warm/25 bg-white/5 text-canvas flex items-center justify-center"
+                    className="w-9 h-9 rounded-full border border-warm/40 bg-black/45 hover:bg-canvas hover:text-text-primary text-[#F8F2E4] flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-gold-accent"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -513,7 +523,7 @@ export default function GallerySection() {
                 <Link
                   to={renderedItem.catalogTo}
                   onClick={closeLightbox}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-btn border border-warm/35 bg-white/5 hover:bg-canvas hover:text-text-primary text-canvas font-sans text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold-accent"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-btn border border-warm/50 bg-black/35 hover:bg-canvas hover:text-text-primary text-[#F8F2E4] font-sans text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold-accent"
                 >
                   <span>{activeCatalogLabel}</span>
                   <svg
