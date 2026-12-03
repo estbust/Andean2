@@ -242,6 +242,30 @@
     animation: heroProgress 5s linear forwards;
   }
 
+  /* Editorial Curtain Mobile Navigation Drawer */
+  .mobile-drawer {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      clip-path 320ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 240ms ease,
+      visibility 0s linear 320ms;
+    will-change: clip-path, opacity;
+  }
+
+  .mobile-drawer[data-open='true'] {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease,
+      visibility 0s linear 0s;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-ken-burns {
       animation: none !important;
@@ -251,6 +275,14 @@
     .hero-progress-bar {
       animation: none !important;
       width: 100%;
+    }
+
+    .mobile-drawer,
+    .mobile-drawer[data-open='true'],
+    .mobile-drawer-stagger,
+    .hamburger-bar {
+      transition: none !important;
+      transition-delay: 0s !important;
     }
   }
 }
